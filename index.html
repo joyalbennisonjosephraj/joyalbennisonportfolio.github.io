@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyal Bennison — Product Marketing & GTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0a0f1e;
+    --navy2:      #0d1530;
+    --navy3:      #111c3a;
+    --teal:       #00c2a8;
+    --teal-dim:   #007a6a;
+    --amber:      #f5a623;
+    --white:      #ffffff;
+    --off-white:  #f7f8fc;
+    --light-grey: #e8ecf4;
+    --text-dark:  #0a0f1e;
+    --text-body:  #3a4157;
+    --blue-acc:   #4a7cf7;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:var(--navy);
+    color:var(--white);
+    overflow-x:hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 60px;
+    background:rgba(10,15,30,0.93);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:border-color 0.3s;
+  }
+  .nav-logo { font-size:14px; font-weight:700; letter-spacing:0.05em; color:var(--white); text-decoration:none; }
+  .nav-logo span { color:var(--teal); }
+  .nav-links { display:flex; gap:32px; }
+  .nav-links a { font-size:13px; font-weight:500; color:rgba(255,255,255,0.52); text-decoration:none; letter-spacing:0.02em; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--white); }
+  .nav-cta { background:var(--teal); color:var(--navy); padding:9px 22px; border-radius:6px; font-size:13px; font-weight:700; text-decoration:none; transition:background 0.2s; white-space:nowrap; }
+  .nav-cta:hover { background:#00e0c3; }
+  .nav-ham { display:none; background:none; border:none; cursor:pointer; padding:4px; }
+  .nav-ham span { display:block; width:22px; height:2px; background:rgba(255,255,255,0.7); margin:5px 0; border-radius:2px; transition:all 0.3s; }
+  .mobile-menu { display:none; position:fixed; top:57px; left:0; right:0; background:rgba(10,15,30,0.98); border-bottom:1px solid rgba(255,255,255,0.08); padding:20px 28px; flex-direction:column; gap:0; z-index:99; }
+  .mobile-menu a { font-size:14px; font-weight:500; color:rgba(255,255,255,0.65); text-decoration:none; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.05); transition:color 0.2s; }
+  .mobile-menu a:last-child { border-bottom:none; color:var(--teal); }
+  .mobile-menu.open { display:flex; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position:relative; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:130px 40px 90px;
+    background:radial-gradient(ellipse 80% 60% at 50% 40%, #0d2050 0%, var(--navy) 70%);
+    overflow:hidden;
+  }
+  #mesh-canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0.4; pointer-events:none; }
+
+  .hero-eyebrow {
+    font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal);
+    margin-bottom:22px; opacity:0; transform:translateY(16px); animation:fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-headline {
+    font-size:clamp(36px, 5.5vw, 76px); font-weight:900; line-height:1.1;
+    letter-spacing:-0.03em; color:var(--white); max-width:860px;
+    opacity:0; transform:translateY(24px); animation:fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-headline em { font-style:normal; background:linear-gradient(135deg, var(--teal) 0%, var(--blue-acc) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-tags {
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:26px;
+    opacity:0; transform:translateY(14px); animation:fadeUp 0.8s 0.52s forwards;
+  }
+  .hero-tag {
+    padding:5px 14px; border-radius:20px; font-size:12px; font-weight:600;
+    letter-spacing:0.05em; border:1px solid rgba(0,194,168,0.28); color:var(--teal); background:rgba(0,194,168,0.07);
+  }
+  .hero-desc {
+    margin-top:26px; font-size:clamp(14px, 1.5vw, 16px); line-height:1.9;
+    color:rgba(255,255,255,0.52); max-width:620px; font-weight:400;
+    opacity:0; transform:translateY(18px); animation:fadeUp 0.9s 0.66s forwards;
+  }
+  .hero-stats {
+    display:flex; gap:0; margin-top:44px;
+    border:1px solid rgba(255,255,255,0.08); border-radius:12px; overflow:hidden;
+    opacity:0; transform:translateY(14px); animation:fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-stat { padding:22px 44px; text-align:center; border-right:1px solid rgba(255,255,255,0.07); }
+  .hero-stat:last-child { border-right:none; }
+  .hero-stat-num { font-size:30px; font-weight:900; letter-spacing:-0.03em; color:var(--white); line-height:1; }
+  .hero-stat-num span { color:var(--teal); }
+  .hero-stat-label { font-size:11px; color:rgba(255,255,255,0.36); margin-top:6px; line-height:1.4; font-weight:500; }
+  .hero-ctas {
+    margin-top:36px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+    opacity:0; transform:translateY(12px); animation:fadeUp 0.8s 0.95s forwards;
+  }
+  .btn-primary { background:var(--teal); color:var(--navy); padding:14px 30px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none; transition:all 0.2s; display:inline-block; }
+  .btn-primary:hover { background:#00e0c3; transform:translateY(-2px); }
+  .btn-ghost { border:1.5px solid rgba(255,255,255,0.22); color:var(--white); padding:14px 30px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; transition:all 0.2s; display:inline-block; }
+  .btn-ghost:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+  .btn-ghost-dark { border:1.5px solid rgba(0,0,0,0.15); color:var(--text-dark); padding:14px 30px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; transition:all 0.2s; display:inline-block; background:var(--white); }
+  .btn-ghost-dark:hover { border-color:var(--teal-dim); color:var(--teal-dim); transform:translateY(-2px); }
+  .hero-scroll { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:fadeIn 1s 1.5s forwards; }
+  .hero-scroll span { font-size:10px; color:rgba(255,255,255,0.28); letter-spacing:0.14em; text-transform:uppercase; }
+  .scroll-line { width:1px; height:38px; background:linear-gradient(to bottom, rgba(255,255,255,0.35), transparent); animation:scrollPulse 2s ease-in-out infinite; }
+
+  /* ─── SHARED ─── */
+  .inner { max-width:1200px; margin:0 auto; }
+  .section-label-dark { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal-dim); margin-bottom:18px; display:block; }
+  .section-label-light { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal); margin-bottom:18px; display:block; }
+  .section-h2-dark { font-size:clamp(28px, 3.5vw, 46px); font-weight:800; line-height:1.18; letter-spacing:-0.03em; color:var(--text-dark); }
+  .section-h2-dark em { font-style:normal; color:var(--teal-dim); }
+  .section-h2-light { font-size:clamp(28px, 3.5vw, 46px); font-weight:800; line-height:1.18; letter-spacing:-0.03em; color:var(--white); }
+  .section-h2-light em { font-style:normal; color:var(--teal); }
+
+  /* ─── PORTFOLIO (light) ─── */
+  #portfolio { background:var(--off-white); padding:112px 60px 80px; }
+  .portfolio-header { margin-bottom:16px; }
+  .portfolio-note { font-size:12px; color:rgba(0,0,0,0.28); margin-top:6px; }
+
+
+  /* Filter tabs (light) */
+  .portfolio-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+  .filter-btn {
+    padding:7px 16px; border-radius:6px; font-size:12px; font-weight:600; letter-spacing:0.04em;
+    background:transparent; border:1px solid rgba(0,0,0,0.12); color:rgba(0,0,0,0.45);
+    cursor:pointer; transition:all 0.2s; font-family:inherit;
+  }
+  .filter-btn:hover { border-color:var(--teal-dim); color:var(--teal-dim); }
+  .filter-btn.active { background:rgba(0,122,106,0.08); border-color:rgba(0,122,106,0.35); color:var(--teal-dim); }
+
+  /* Portfolio grid */
+  .portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .p-card {
+    background:var(--white); border:1px solid var(--light-grey);
+    border-radius:16px; overflow:hidden; transition:all 0.3s;
+  }
+  .p-card:hover { border-color:rgba(0,122,106,0.3); transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,0.09); }
+  .p-card.wide { grid-column:span 2; }
+  .p-card[data-cat].hidden { display:none; }
+
+  /* Card diagram (light mode) */
+  .card-vis {
+    height:188px; border-bottom:1px solid var(--light-grey);
+    display:flex; align-items:center; justify-content:center;
+    padding:22px 20px; position:relative; overflow:hidden;
+    background:#f0f4fb;
+  }
+  .p-card.wide .card-vis { height:204px; }
+
+  /* Flow nodes — light palette */
+  .fn { background:rgba(0,122,106,0.07); border:1px solid rgba(0,122,106,0.2); border-radius:8px; padding:7px 11px; font-size:10.5px; font-weight:600; color:#1a3d35; text-align:center; line-height:1.35; min-width:72px; flex-shrink:0; }
+  .fn.hi   { background:rgba(0,122,106,0.13); border-color:var(--teal-dim); color:var(--teal-dim); font-weight:700; }
+  .fn.amber{ background:rgba(180,90,0,0.07); border-color:rgba(180,90,0,0.22); color:#7a4200; }
+  .fn.blue { background:rgba(50,80,200,0.07); border-color:rgba(50,80,200,0.2); color:#2a4ab0; }
+  .fn.num  { background:rgba(0,122,106,0.06); border-color:rgba(0,122,106,0.15); color:var(--teal-dim); font-size:15px; font-weight:900; }
+  .fa { color:rgba(0,0,0,0.18); font-size:13px; padding:0 5px; flex-shrink:0; }
+  .flow-col  { display:flex; flex-direction:column; gap:5px; align-items:center; }
+  .flow-row  { display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:center; }
+  .flow-vcol { display:flex; flex-direction:column; gap:4px; align-items:center; }
+
+  /* Timeline (light) */
+  .tl { display:flex; width:100%; position:relative; }
+  .tl::before { content:''; position:absolute; top:10px; left:5%; right:5%; height:1px; background:linear-gradient(90deg, rgba(0,122,106,0.1), rgba(0,122,106,0.35), rgba(0,122,106,0.1)); }
+  .tl-step { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; }
+  .tl-dot { width:10px; height:10px; border-radius:50%; background:var(--teal-dim); border:2px solid var(--off-white); position:relative; z-index:1; flex-shrink:0; }
+  .tl-dot.amber { background:var(--amber); }
+  .tl-wk  { font-size:9.5px; font-weight:700; color:var(--teal-dim); letter-spacing:0.1em; text-transform:uppercase; }
+  .tl-wk.amber { color:#9a5c00; }
+  .tl-txt { font-size:10px; color:var(--text-body); line-height:1.4; text-align:center; max-width:72px; }
+
+  /* Matrix (light) */
+  .mtx { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
+  .mtx-cell { background:rgba(255,255,255,0.7); border:1px solid var(--light-grey); border-radius:7px; padding:9px 8px; text-align:center; }
+  .mtx-label { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(0,0,0,0.3); margin-bottom:4px; }
+  .mtx-val { font-size:10.5px; font-weight:600; color:var(--text-dark); line-height:1.35; }
+
+  /* Flywheel (light) */
+  .flywheel { display:flex; align-items:center; justify-content:center; gap:0; width:100%; }
+  .fw-node { display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0; }
+  .fw-circle { width:56px; height:56px; border-radius:50%; background:rgba(0,122,106,0.08); border:1.5px solid rgba(0,122,106,0.25); display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:700; color:var(--teal-dim); text-align:center; line-height:1.3; padding:5px; }
+  .fw-circle.amber { background:rgba(180,90,0,0.07); border-color:rgba(180,90,0,0.22); color:#7a4200; }
+  .fw-circle.blue  { background:rgba(50,80,200,0.07); border-color:rgba(50,80,200,0.2); color:#2a4ab0; }
+  .fw-arrow { font-size:11px; color:rgba(0,0,0,0.15); padding:0 4px; }
+
+  /* AB test (light) */
+  .ab { display:flex; gap:10px; width:100%; }
+  .ab-col { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .ab-header { font-size:10px; font-weight:700; text-align:center; padding:5px; border-radius:5px; letter-spacing:0.1em; text-transform:uppercase; }
+  .ab-header.a { background:rgba(50,80,200,0.08); color:#2a4ab0; border:1px solid rgba(50,80,200,0.2); }
+  .ab-header.b { background:rgba(180,90,0,0.07); color:#7a4200; border:1px solid rgba(180,90,0,0.2); }
+  .ab-header.win { background:rgba(0,122,106,0.1); color:var(--teal-dim); border:1px solid rgba(0,122,106,0.25); }
+  .ab-row { background:rgba(255,255,255,0.8); border:1px solid var(--light-grey); border-radius:5px; padding:5px 7px; font-size:9.5px; color:var(--text-body); line-height:1.35; }
+  .ab-mid { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0 4px; }
+  .ab-win { flex:1.2; }
+
+  /* Card body (light) */
+  .card-body { padding:22px 22px 24px; }
+  .card-cat { font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-dim); margin-bottom:8px; }
+  .card-cat.amber { color:#9a5c00; }
+  .card-cat.blue  { color:#2a4ab0; }
+  .card-title { font-size:15px; font-weight:700; color:var(--text-dark); line-height:1.4; margin-bottom:8px; letter-spacing:-0.01em; }
+  .card-desc { font-size:12.5px; color:var(--text-body); line-height:1.72; margin-bottom:14px; }
+  .card-tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .c-tag { padding:3px 10px; border-radius:20px; font-size:10.5px; font-weight:600; letter-spacing:0.03em; }
+  .c-tag.teal  { background:rgba(0,122,106,0.07); border:1px solid rgba(0,122,106,0.18); color:var(--teal-dim); }
+  .c-tag.amber { background:rgba(180,90,0,0.07); border:1px solid rgba(180,90,0,0.18); color:#7a4200; }
+  .c-tag.blue  { background:rgba(50,80,200,0.07); border:1px solid rgba(50,80,200,0.18); color:#2a4ab0; }
+  .c-tag.grey  { background:rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.1); color:rgba(0,0,0,0.45); }
+
+  /* ─── SKILLS (dark) ─── */
+  #skills { background:var(--navy); padding:100px 60px; border-top:1px solid rgba(255,255,255,0.04); }
+  .skills-header { margin-bottom:28px; }
+  .skills-group { margin-bottom:28px; }
+  .skills-group-label { font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.22); margin-bottom:14px; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; }
+  .chip { padding:8px 18px; border-radius:8px; font-size:13px; font-weight:500; border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.68); background:rgba(255,255,255,0.03); letter-spacing:0.01em; transition:all 0.2s; cursor:default; }
+  .chip:hover { border-color:rgba(0,194,168,0.3); color:rgba(255,255,255,0.9); background:rgba(0,194,168,0.05); }
+  .chip.teal  { border-color:rgba(0,194,168,0.22); color:rgba(0,194,168,0.9); background:rgba(0,194,168,0.06); }
+  .chip.amber { border-color:rgba(245,166,35,0.22); color:rgba(245,166,35,0.9); background:rgba(245,166,35,0.06); }
+  .chip.blue  { border-color:rgba(74,124,247,0.22); color:rgba(130,170,255,0.9); background:rgba(74,124,247,0.06); }
+  .tools-strip { margin-top:40px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.05); }
+  .tools-strip-label { font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.2); margin-bottom:14px; }
+  .tool-chip { padding:5px 13px; border-radius:6px; font-size:12px; font-weight:500; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); color:rgba(255,255,255,0.38); }
+
+  /* ─── ABOUT (light) ─── */
+  #about { background:var(--white); padding:112px 60px; border-top:1px solid var(--light-grey); }
+  .about-inner { display:grid; grid-template-columns:1fr 340px; gap:80px; align-items:start; }
+  .about-name-block { margin-bottom:28px; }
+  .about-name { font-size:22px; font-weight:800; color:var(--text-dark); letter-spacing:-0.02em; line-height:1.2; }
+  .about-name span { color:var(--teal-dim); }
+  .about-name-title { font-size:13px; color:#8b93a8; margin-top:5px; }
+  .about-bio p { font-size:16px; color:var(--text-body); line-height:1.9; margin-bottom:20px; }
+  .about-bio p:last-child { margin-bottom:0; }
+  .about-bio p strong { color:var(--text-dark); font-weight:600; }
+  .about-bio blockquote { border-left:3px solid rgba(0,122,106,0.3); padding-left:18px; margin:24px 0; font-style:italic; color:rgba(58,65,87,0.7); font-size:15px; line-height:1.8; }
+  .about-bio .intro-large { font-size:18px; font-weight:500; color:var(--text-dark); line-height:1.75; margin-bottom:28px; }
+  .about-built { margin:24px 0; padding:20px 24px; background:var(--off-white); border-radius:12px; border:1px solid var(--light-grey); }
+  .about-built-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal-dim); margin-bottom:12px; }
+  .about-built-item { font-size:14px; color:var(--text-body); line-height:1.7; padding:8px 0; border-bottom:1px solid var(--light-grey); }
+  .about-built-item:last-child { border-bottom:none; padding-bottom:0; }
+  .about-built-item::before { content:'→'; color:var(--teal-dim); margin-right:10px; font-weight:700; }
+
+  /* About sidebar */
+  .about-sidebar { position:sticky; top:100px; }
+  .sidebar-card {
+    background:var(--off-white); border:1px solid var(--light-grey);
+    border-radius:16px; padding:28px 24px; margin-bottom:16px;
+  }
+  .sidebar-name { font-size:20px; font-weight:800; color:var(--text-dark); letter-spacing:-0.02em; margin-bottom:4px; }
+  .sidebar-name span { color:var(--teal-dim); }
+  .sidebar-title { font-size:13px; color:var(--text-body); line-height:1.5; margin-bottom:16px; }
+  .sidebar-meta { font-size:12px; color:#8b93a8; line-height:1.6; }
+  .sidebar-stats { display:flex; flex-direction:column; gap:0; margin-top:16px; border-top:1px solid var(--light-grey); padding-top:16px; }
+  .sidebar-stat { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.04); }
+  .sidebar-stat:last-child { border-bottom:none; }
+  .sidebar-stat-num { font-size:16px; font-weight:900; color:var(--teal-dim); }
+  .sidebar-stat-lbl { font-size:11px; color:#8b93a8; }
+
+  /* ─── CONTACT (dark) ─── */
+  #contact { background:var(--navy2); padding:112px 60px; border-top:1px solid rgba(255,255,255,0.04); }
+  .contact-inner { max-width:860px; }
+  .contact-h2 { font-size:clamp(36px, 5.5vw, 64px); font-weight:900; line-height:1.1; letter-spacing:-0.04em; color:var(--white); margin-bottom:24px; }
+  .contact-h2 span { color:var(--teal); display:block; }
+  .contact-desc { font-size:16px; color:rgba(255,255,255,0.48); line-height:1.8; max-width:600px; margin-bottom:48px; }
+  .contact-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:700px; }
+  .contact-card {
+    display:flex; align-items:center; gap:14px;
+    border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:18px 20px;
+    text-decoration:none; transition:all 0.2s; background:rgba(255,255,255,0.025);
+  }
+  .contact-card:hover { border-color:rgba(0,194,168,0.3); background:rgba(0,194,168,0.04); transform:translateY(-2px); }
+  .contact-card-icon { width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .contact-card-icon svg { width:16px; height:16px; opacity:0.65; }
+  .contact-card-text { font-size:13px; font-weight:500; color:rgba(255,255,255,0.7); line-height:1.3; }
+  .contact-card-text small { display:block; font-size:11px; color:rgba(255,255,255,0.35); margin-top:2px; font-weight:400; }
+
+  /* ─── FOOTER ─── */
+  footer { background:var(--navy); border-top:1px solid rgba(255,255,255,0.05); padding:26px 60px; display:flex; align-items:center; justify-content:space-between; }
+  .footer-name { font-size:13px; font-weight:700; color:rgba(255,255,255,0.4); }
+  .footer-name span { color:var(--teal); }
+  .footer-meta { font-size:12px; color:rgba(255,255,255,0.2); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp   { to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn   { to { opacity:1; } }
+  @keyframes scrollPulse { 0%,100% { opacity:0.35; } 50% { opacity:0.75; } }
+
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .stagger > * { opacity:0; transform:translateY(18px); transition:opacity 0.5s ease, transform 0.5s ease; }
+  .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+  .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.08s; }
+  .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.16s; }
+  .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.24s; }
+  .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.32s; }
+  .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.4s; }
+  .stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay:.48s; }
+  .stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay:.56s; }
+  .stagger.visible > *:nth-child(9) { opacity:1; transform:none; transition-delay:.64s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width:1024px) {
+    nav { padding:16px 28px; }
+    .nav-links { display:none; }
+    .nav-ham { display:block; }
+    #portfolio, #skills, #about, #contact { padding-left:28px; padding-right:28px; }
+    .portfolio-grid { grid-template-columns:1fr 1fr; }
+    .p-card.wide { grid-column:span 2; }
+    .about-inner { grid-template-columns:1fr; gap:48px; }
+    .about-sidebar { position:static; }
+    footer { flex-direction:column; gap:12px; text-align:center; padding:22px 28px; }
+  }
+  @media (max-width:768px) {
+    #hero { padding:108px 24px 80px; }
+    .hero-stats { flex-direction:column; gap:0; border:none; }
+    .hero-stat { border-right:none; border-bottom:1px solid rgba(255,255,255,0.07); padding:14px 28px; }
+    .hero-stat:last-child { border-bottom:none; }
+    .hero-ctas { flex-direction:column; align-items:center; }
+    .portfolio-grid { grid-template-columns:1fr; }
+    .p-card.wide { grid-column:span 1; }
+    .p-card.wide .card-vis { height:188px; }
+    .contact-cards { grid-template-columns:1fr; max-width:100%; }
+    .impact-cell { min-width:100%; border-right:none; }
+  }
+  @media (max-width:640px) {
+    #portfolio, #skills, #about, #contact { padding-left:18px; padding-right:18px; }
+    .filter-btn { font-size:11px; padding:6px 12px; }
+    .hero-ctas { flex-direction:column; align-items:center; width:100%; }
+    .hero-ctas a { text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Joyal <span>Bennison</span></a>
+  <div class="nav-links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+  <button class="nav-ham" id="ham-btn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+  <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#contact" onclick="closeMobileMenu()">Get in touch</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="mesh-canvas"></canvas>
+  <div class="hero-eyebrow">Senior PMM &middot; ManageEngine (Zoho)</div>
+  <h1 class="hero-headline">Product Marketing &amp; GTM<br>for <em>cybersecurity</em> and enterprise SaaS.</h1>
+  <div class="hero-tags">
+    <span class="hero-tag">B2B</span>
+    <span class="hero-tag">PMM</span>
+    <span class="hero-tag">Endpoint Security</span>
+    <span class="hero-tag">Zero Trust</span>
+    <span class="hero-tag">Compliance</span>
+  </div>
+  <p class="hero-desc">
+    8+ years building and scaling go-to-market at ManageEngine (Zoho). Spanning ICP segmentation, positioning, jobs-to-be-done research, industry vertical playbooks, GSI partnerships, $1M+ ACV sales enablement, and AI-native outbound tooling. Proven results across BFSI and Healthcare sectors at a global scale.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">8<span>+</span></div>
+      <div class="hero-stat-label">Years in<br>enterprise GTM</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12<span>+</span></div>
+      <div class="hero-stat-label">Global speaking<br>engagements</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2.5<span>&times;</span></div>
+      <div class="hero-stat-label">Pipeline growth<br>delivered</div>
+    </div>
+  </div>
+  <div class="hero-ctas">
+    <a href="#portfolio" class="btn-primary">View portfolio</a>
+    <a href="#contact" class="btn-ghost">Get in touch</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO (light) ═══ -->
+<section id="portfolio">
+  <div class="inner">
+    <div class="portfolio-header reveal">
+      <span class="section-label-dark">Portfolio</span>
+      <h2 class="section-h2-dark">Playbooks, programs,<br><em>and proof.</em></h2>
+      <p class="portfolio-note">Frameworks represent real methodologies. Full playbooks available on request.</p>
+    </div>
+
+    <div class="portfolio-filters reveal" id="filters" style="margin-top:32px;">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ai">AI-native GTM</button>
+      <button class="filter-btn" data-filter="gtm">Enterprise GTM</button>
+      <button class="filter-btn" data-filter="content">Content &amp; demand</button>
+      <button class="filter-btn" data-filter="tl">Thought leadership</button>
+      <button class="filter-btn" data-filter="launch">Product launches</button>
+    </div>
+
+    <div class="portfolio-grid stagger" id="portfolio-grid">
+
+      <!-- 1. ICP Segmentation Engine (wide, ai) -->
+      <div class="p-card wide" data-cat="ai">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue">Firmographic<br>data</div>
+              <span class="fa">+</span>
+              <div class="fn blue">Technographic<br>signals</div>
+              <span class="fa">+</span>
+              <div class="fn blue">Intent &amp;<br>buying triggers</div>
+              <span class="fa">+</span>
+              <div class="fn blue">ZoomInfo /<br>Sales Nav</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.15);font-size:14px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn hi" style="min-width:130px;padding:9px 14px;">AI scoring model</div>
+              <span class="fa">→</span>
+              <div class="fn">Segment<br>classification</div>
+              <span class="fa">→</span>
+              <div class="fn">Tier 1 / 2 / 3<br>priority queue</div>
+              <span class="fa">→</span>
+              <div class="fn amber">Clay<br>enrichment</div>
+              <span class="fa">→</span>
+              <div class="fn amber">Outbound<br>sequence</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AI-native GTM</div>
+          <div class="card-title">AI-native ICP segmentation engine</div>
+          <div class="card-desc">Built with engineering to dynamically score and prioritize GTM focus across BFSI and Healthcare. Combines firmographic, technographic, and intent signals into a tiered account queue for Clay-powered outbound.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">Clay &amp; n8n</span>
+            <span class="c-tag teal">ZoomInfo</span>
+            <span class="c-tag grey">BFSI · Healthcare</span>
+            <span class="c-tag blue">AI scoring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. JTBD Research (ai) -->
+      <div class="p-card" data-cat="ai">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue" style="font-size:10px;">Customer<br>interviews</div>
+              <span class="fa">+</span>
+              <div class="fn blue" style="font-size:10px;">Web-scraped<br>buying signals</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.15);font-size:13px;text-align:center;">↓</div>
+            <div class="fn hi" style="min-width:160px;text-align:center;padding:9px;">AI synthesis layer</div>
+            <div style="color:rgba(0,0,0,0.15);font-size:13px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn amber" style="font-size:10px;">Buying trigger<br>report</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">Content<br>brief</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">Campaign<br>assets</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AI-native GTM</div>
+          <div class="card-title">JTBD research &amp; AI content automation</div>
+          <div class="card-desc">Automated jobs-to-be-done research from customer conversations and web-scraped signals, feeding directly into content calendars and campaign briefs.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">n8n automation</span>
+            <span class="c-tag blue">AI synthesis</span>
+            <span class="c-tag grey">Content ops</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Messaging Experiments (ai) -->
+      <div class="p-card" data-cat="ai">
+        <div class="card-vis">
+          <div class="ab">
+            <div class="ab-col">
+              <div class="ab-header a">Variant A</div>
+              <div class="ab-row">Pain-led message targeting IT managers</div>
+              <div class="ab-row">Outcome-framed LinkedIn copy</div>
+              <div class="ab-row" style="color:#2a4ab0;font-size:9px;">CTR: baseline</div>
+            </div>
+            <div class="ab-mid">
+              <span style="font-size:10px;color:rgba(0,0,0,0.2);">vs</span>
+              <span style="font-size:17px;color:rgba(0,0,0,0.08);">→</span>
+            </div>
+            <div class="ab-col">
+              <div class="ab-header b">Variant B</div>
+              <div class="ab-row">Risk &amp; compliance angle for CISOs</div>
+              <div class="ab-row">Feature-benefit headline copy</div>
+              <div class="ab-row" style="color:#7a4200;font-size:9px;">CTR: +38%</div>
+            </div>
+            <div class="ab-mid">
+              <span style="font-size:17px;color:rgba(0,0,0,0.1);">→</span>
+            </div>
+            <div class="ab-col ab-win">
+              <div class="ab-header win">Winner</div>
+              <div class="ab-row">Validated positioning</div>
+              <div class="ab-row">Scale to full campaign</div>
+              <div class="ab-row" style="color:var(--teal-dim);font-size:9px;">Pipeline qualified</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AI-native GTM</div>
+          <div class="card-title">Rapid messaging &amp; positioning experiments</div>
+          <div class="card-desc">LinkedIn ad framework to test ICP messaging at low cost before campaign scale. Validated positioning hypotheses against CISO and IT director audiences.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">A/B testing</span>
+            <span class="c-tag grey">LinkedIn ads</span>
+            <span class="c-tag grey">Positioning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Signal-Based ABM (wide, gtm) -->
+      <div class="p-card wide" data-cat="gtm">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
+            <div class="tl">
+              <div class="tl-step">
+                <div class="tl-dot"></div>
+                <div class="tl-wk">Weeks 1–2</div>
+                <div class="tl-txt">Signal collection. Intent scoring. Account prioritization.</div>
+              </div>
+              <div class="tl-step">
+                <div class="tl-dot"></div>
+                <div class="tl-wk">Weeks 3–4</div>
+                <div class="tl-txt">ICP mapping. Personalized research. Messaging briefs.</div>
+              </div>
+              <div class="tl-step">
+                <div class="tl-dot amber"></div>
+                <div class="tl-wk amber">Weeks 5–6</div>
+                <div class="tl-txt">Outbound sequencing. LinkedIn + email. SDR activation.</div>
+              </div>
+              <div class="tl-step">
+                <div class="tl-dot amber"></div>
+                <div class="tl-wk amber">Weeks 7–8</div>
+                <div class="tl-txt">Nurture. Sales handoff. Pipeline review. Iteration.</div>
+              </div>
+            </div>
+            <div class="flow-row" style="margin-top:4px;">
+              <div class="fn" style="font-size:10px;">ZoomInfo intent</div>
+              <span class="fa">+</span>
+              <div class="fn" style="font-size:10px;">Dealfront signals</div>
+              <span class="fa">+</span>
+              <div class="fn" style="font-size:10px;">LinkedIn triggers</div>
+              <span class="fa">→</span>
+              <div class="fn hi" style="font-size:10px;">Intent scorecard</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">Clay sequence</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Enterprise GTM</div>
+          <div class="card-title">Signal-based ABM program (8-week playbook)</div>
+          <div class="card-desc">End-to-end ABM motion for BFSI and Healthcare. Intent signals from ZoomInfo, Dealfront, and LinkedIn funnel into a scored account list, activating personalized outbound sequences and SDR handoffs.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">ABM</span>
+            <span class="c-tag teal">ZoomInfo</span>
+            <span class="c-tag teal">Clay</span>
+            <span class="c-tag grey">BFSI · Healthcare</span>
+            <span class="c-tag amber">2.5&times; pipeline</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Vertical GTM (gtm) -->
+      <div class="p-card" data-cat="gtm">
+        <div class="card-vis">
+          <div style="display:flex;gap:8px;width:100%;align-items:stretch;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+              <div class="fn blue" style="text-align:center;font-size:10px;font-weight:700;letter-spacing:0.08em;">BFSI</div>
+              <div class="fn" style="font-size:9.5px;">ICP: IT/InfoSec at regional banks &amp; NBFCs</div>
+              <div class="fn" style="font-size:9.5px;">Positioning: compliance &amp; zero-trust access</div>
+              <div class="fn amber" style="font-size:9.5px;">Channel: GSIs + analyst events</div>
+              <div class="fn" style="font-size:9.5px;">Enablement: $1M+ ACV battlecards</div>
+            </div>
+            <div style="width:1px;background:var(--light-grey);flex-shrink:0;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+              <div class="fn hi" style="text-align:center;font-size:10px;font-weight:700;letter-spacing:0.08em;">Healthcare</div>
+              <div class="fn" style="font-size:9.5px;">ICP: CIOs/CISOs at IDNs &amp; health systems</div>
+              <div class="fn" style="font-size:9.5px;">Positioning: HIPAA compliance &amp; PHI security</div>
+              <div class="fn amber" style="font-size:9.5px;">Channel: HIMSS + EPIC alliance</div>
+              <div class="fn" style="font-size:9.5px;">Enablement: healthcare persona decks</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Enterprise GTM</div>
+          <div class="card-title">Vertical GTM playbooks: BFSI &amp; Healthcare</div>
+          <div class="card-desc">Full vertical GTM for two regulated industries. ICP development, vertical positioning, events, signal-based outbound, ABM, and GSI channel activation generating 2.5&times; pipeline growth.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">Vertical GTM</span>
+            <span class="c-tag grey">BFSI</span>
+            <span class="c-tag grey">Healthcare</span>
+            <span class="c-tag amber">HIMSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Sales Enablement (gtm) -->
+      <div class="p-card" data-cat="gtm">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue" style="font-size:10px;">Deal<br>qualification</div>
+              <span class="fa">→</span>
+              <div class="fn" style="font-size:10px;">Personalized<br>business case</div>
+              <span class="fa">→</span>
+              <div class="fn" style="font-size:10px;">ROI<br>model</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn" style="font-size:10px;">Competitive<br>battlecard</div>
+              <span class="fa">+</span>
+              <div class="fn" style="font-size:10px;">Executive<br>deck</div>
+              <span class="fa">+</span>
+              <div class="fn" style="font-size:10px;">Objection<br>handler</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="fn hi" style="min-width:200px;text-align:center;">$1M–$2.5M ACV close</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Enterprise GTM</div>
+          <div class="card-title">$1M+ ACV sales enablement suite</div>
+          <div class="card-desc">Personalized business cases, ROI models, and competitive battlecards for enterprise deals in regulated verticals. Built to support account executives with procurement-ready collateral.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">Sales enablement</span>
+            <span class="c-tag amber">$1M–$2.5M ACV</span>
+            <span class="c-tag grey">Battlecards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Full-funnel demand gen (wide, content) -->
+      <div class="p-card wide" data-cat="content">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue" style="font-size:10px;">Buyer<br>research</div>
+              <span class="fa">→</span>
+              <div class="fn hi" style="font-size:10.5px;min-width:120px;">Content strategy</div>
+              <span class="fa">→</span>
+              <div class="fn" style="font-size:10px;">Editorial<br>calendar</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn" style="font-size:9.5px;">Organic<br>social</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">LinkedIn<br>ads</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">Webinars</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">Case<br>studies</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">Ebooks</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">Video<br>use cases</div>
+              <span class="fa" style="font-size:10px;">·</span>
+              <div class="fn" style="font-size:9.5px;">Pitch<br>decks</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn amber" style="font-size:10px;">MQL pipeline</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">Sales<br>handoff</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">Revenue<br>attribution</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Content &amp; demand generation</div>
+          <div class="card-title">Full-funnel demand generation program</div>
+          <div class="card-desc">Scalable content and demand generation strategy addressing buyers' informational needs at every stage. Covers organic social, paid media, microsites, webinars, video use cases, case studies, and whitepapers, built around buyer research and JTBD insights.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">Demand generation</span>
+            <span class="c-tag grey">Content strategy</span>
+            <span class="c-tag grey">Organic social</span>
+            <span class="c-tag grey">Paid media</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Thought Leadership flywheel (tl) -->
+      <div class="p-card" data-cat="tl">
+        <div class="card-vis">
+          <div class="flywheel" style="width:100%;">
+            <div class="fw-node">
+              <div class="fw-circle">Primary<br>research</div>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node">
+              <div class="fw-circle">Analyst<br>content</div>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node">
+              <div class="fw-circle amber">C-suite<br>narratives</div>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node">
+              <div class="fw-circle blue">Press &amp;<br>media</div>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node">
+              <div class="fw-circle">Pipeline<br>influence</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Thought leadership</div>
+          <div class="card-title">Thought leadership strategy &amp; editorial flywheel</div>
+          <div class="card-desc">Drafted the vision statement and TL strategy for ManageEngine's highest-revenue product suite. Commissioned research and co-branded content with analysts and SMEs to shape analyst and C-suite buyer perception.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">TL strategy</span>
+            <span class="c-tag grey">Analyst relations</span>
+            <span class="c-tag grey">CIO / CISO audience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Public Speaking (tl) -->
+      <div class="p-card" data-cat="tl">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;align-items:center;">
+            <div style="font-size:10.5px;font-weight:700;color:rgba(0,0,0,0.3);letter-spacing:0.12em;text-transform:uppercase;">Regions covered</div>
+            <div class="flow-row" style="gap:8px;">
+              <div class="fn" style="font-size:10px;min-width:64px;">North<br>America</div>
+              <div class="fn" style="font-size:10px;min-width:44px;">UK</div>
+              <div class="fn" style="font-size:10px;min-width:64px;">Middle<br>East</div>
+              <div class="fn" style="font-size:10px;min-width:52px;">India</div>
+            </div>
+            <div class="flow-row" style="gap:8px;margin-top:4px;">
+              <div class="fn hi" style="font-size:10.5px;min-width:80px;">12+ talks</div>
+              <div class="fn amber" style="font-size:10.5px;min-width:80px;">8 regions</div>
+              <div class="fn blue" style="font-size:10.5px;min-width:80px;">CISOs &amp; IT dirs</div>
+            </div>
+            <div style="font-size:10px;color:var(--text-body);opacity:0.55;margin-top:2px;">Endpoint security &middot; compliance &middot; zero-trust adoption</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Thought leadership</div>
+          <div class="card-title">Global speaking portfolio</div>
+          <div class="card-desc">12+ public speaking engagements across 8 global regions, delivering sessions on endpoint security, compliance, and zero-trust adoption to CISOs and IT directors. Including HIMSS Global Conference.</div>
+          <div class="card-tags">
+            <span class="c-tag teal">12+ talks</span>
+            <span class="c-tag grey">HIMSS</span>
+            <span class="c-tag grey">CISO audience</span>
+            <span class="c-tag amber">8 regions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Product Launch Framework (wide, launch) -->
+      <div class="p-card wide" data-cat="launch">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue" style="font-size:10px;">Market<br>research</div>
+              <span class="fa">→</span>
+              <div class="fn blue" style="font-size:10px;">Win/loss<br>analysis</div>
+              <span class="fa">→</span>
+              <div class="fn hi" style="font-size:10px;">Positioning<br>framework</div>
+              <span class="fa">→</span>
+              <div class="fn" style="font-size:10px;">Messaging<br>hierarchy</div>
+              <span class="fa">→</span>
+              <div class="fn" style="font-size:10px;">Launch<br>assets</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">GTM<br>execution</div>
+              <span class="fa">→</span>
+              <div class="fn amber" style="font-size:10px;">ARR<br>measurement</div>
+            </div>
+            <div style="display:flex;gap:28px;margin-top:6px;">
+              <div style="text-align:center;">
+                <div style="font-size:20px;font-weight:900;color:var(--teal-dim);letter-spacing:-0.02em;">$4.1M</div>
+                <div style="font-size:10px;color:#8b93a8;margin-top:3px;">Vulnerability<br>Management ARR</div>
+              </div>
+              <div style="width:1px;background:var(--light-grey);"></div>
+              <div style="text-align:center;">
+                <div style="font-size:20px;font-weight:900;color:var(--teal-dim);letter-spacing:-0.02em;">$12.5M</div>
+                <div style="font-size:10px;color:#8b93a8;margin-top:3px;">Patch Management<br>ARR</div>
+              </div>
+              <div style="width:1px;background:var(--light-grey);"></div>
+              <div style="text-align:center;">
+                <div style="font-size:20px;font-weight:900;color:#9a5c00;letter-spacing:-0.02em;">$1.2M</div>
+                <div style="font-size:10px;color:#8b93a8;margin-top:3px;">Net-new from<br>GSI channel</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat amber">Product launches</div>
+          <div class="card-title">Endpoint security product launch framework</div>
+          <div class="card-desc">End-to-end launch program for Vulnerability Management and Patch Management. From market research and positioning through to launch assets, GTM execution, and ARR tracking. Delivered $4.1M ARR in VM and $12.5M ARR in Patch Management.</div>
+          <div class="card-tags">
+            <span class="c-tag amber">$16.6M ARR total</span>
+            <span class="c-tag teal">Product launches</span>
+            <span class="c-tag grey">Positioning</span>
+            <span class="c-tag grey">Sales enablement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. GSI & Channel (gtm) -->
+      <div class="p-card" data-cat="gtm">
+        <div class="card-vis">
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%;align-items:center;">
+            <div class="flow-row">
+              <div class="fn blue" style="font-size:10px;">Big 4<br>GSIs</div>
+              <span class="fa">+</span>
+              <div class="fn blue" style="font-size:10px;">Tech<br>alliances</div>
+              <span class="fa">+</span>
+              <div class="fn blue" style="font-size:10px;">Channel<br>partners</div>
+            </div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="fn hi" style="min-width:180px;text-align:center;padding:9px;">Joint GTM activation</div>
+            <div style="color:rgba(0,0,0,0.13);font-size:13px;text-align:center;">↓</div>
+            <div class="flow-row">
+              <div class="fn amber" style="font-size:10px;">$1.2M<br>net-new</div>
+              <span class="fa">+</span>
+              <div class="fn amber" style="font-size:10px;">28 new<br>logos</div>
+            </div>
+            <div style="font-size:9.5px;color:#8b93a8;margin-top:2px;">12 months &middot; EPIC Systems alliance for healthcare</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">GSI &amp; channel partnerships</div>
+          <div class="card-title">GSI &amp; technology alliance program</div>
+          <div class="card-desc">$1.2M in net-new revenue and 28 new logos via Big 4 and GSI collaboration in 12 months. Technology alliance with EPIC Systems (60% US EHR market share) for healthcare differentiation and joint GTM.</div>
+          <div class="card-tags">
+            <span class="c-tag amber">$1.2M net-new</span>
+            <span class="c-tag teal">GSI partnerships</span>
+            <span class="c-tag grey">EPIC Systems</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /portfolio-grid -->
+  </div>
+</section>
+
+<!-- ═══ SKILLS (dark) ═══ -->
+<section id="skills">
+  <div class="inner">
+    <div class="skills-header reveal">
+      <span class="section-label-light">Skills</span>
+    </div>
+    <div class="stagger">
+      <div class="skills-group">
+        <div class="skills-group-label">GTM &amp; strategy</div>
+        <div class="chips">
+          <span class="chip teal">Enterprise GTM</span>
+          <span class="chip teal">Account-based marketing</span>
+          <span class="chip teal">ICP segmentation</span>
+          <span class="chip teal">Sales enablement</span>
+          <span class="chip teal">Demand generation</span>
+          <span class="chip teal">GSI &amp; channel partnerships</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Domain expertise</div>
+        <div class="chips">
+          <span class="chip amber">B2B cybersecurity</span>
+          <span class="chip amber">Endpoint security</span>
+          <span class="chip amber">Zero trust</span>
+          <span class="chip amber">Compliance (HIPAA, CIS)</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Content &amp; positioning</div>
+        <div class="chips">
+          <span class="chip">Thought leadership</span>
+          <span class="chip">Product launches</span>
+          <span class="chip">Public speaking</span>
+          <span class="chip">Messaging &amp; positioning</span>
+          <span class="chip">Analyst &amp; press relations</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">AI-native &amp; tooling</div>
+        <div class="chips">
+          <span class="chip blue">AI-native GTM</span>
+          <span class="chip blue">Clay &amp; n8n</span>
+          <span class="chip blue">ZoomInfo</span>
+          <span class="chip blue">Zoho CRM</span>
+          <span class="chip blue">LinkedIn Sales Navigator</span>
+          <span class="chip blue">Dealfront</span>
+        </div>
+      </div>
+    </div>
+    <div class="tools-strip reveal">
+      <div class="tools-strip-label">Tools &amp; platforms</div>
+      <div class="chips" style="gap:8px;">
+        <span class="tool-chip">ZoomInfo</span>
+        <span class="tool-chip">LinkedIn Sales Navigator</span>
+        <span class="tool-chip">Dealfront</span>
+        <span class="tool-chip">Clay</span>
+        <span class="tool-chip">n8n</span>
+        <span class="tool-chip">Zoho CRM</span>
+        <span class="tool-chip">Zoho Analytics</span>
+        <span class="tool-chip">Zoho PageSense</span>
+        <span class="tool-chip">Paperflite</span>
+        <span class="tool-chip">Expandi</span>
+        <span class="tool-chip">Genspark</span>
+        <span class="tool-chip">Wispr</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT (light) ═══ -->
+<section id="about">
+  <div class="inner">
+    <div style="margin-bottom:52px;" class="reveal">
+      <span class="section-label-dark">About</span>
+      <h2 class="section-h2-dark">The person behind<br><em>the pipeline.</em></h2>
+    </div>
+    <div class="about-inner reveal">
+      <div class="about-bio">
+        <div class="about-name-block">
+          <div class="about-name">Joyal <span>Bennison</span></div>
+          <div class="about-name-title">Senior Product Marketing Manager, ManageEngine (Zoho)</div>
+        </div>
+        <p class="intro-large">I have spent 8 years as a PMM at ManageEngine, a division of Zoho, driving enterprise GTM for B2B cybersecurity SaaS. Endpoint security, Zero Trust, compliance.</p>
+        <p>People respond well when I say I build playbooks. Personally, I find the irrationality of Dostoevsky's Underground Man reasonable:</p>
+        <blockquote>"Shower upon him every earthly blessing, drown him in a bubble of bliss...and even then every man...would deliberately desire the most uneconomical absurdity, ...simply to prove to himself that men still are men and not piano keys."</blockquote>
+        <p>Yes, I treat demand gen and Dostoevsky with the same seriousness.</p>
+        <p>I work at the intersection of customers, executives, and analysts, which means I have to talk jargon without alienating buyers. Yet, they say the job of the writer is to salvage insight from a technical quagmire.</p>
+      </div>
+
+      <div class="about-sidebar">
+        <div class="sidebar-card" style="padding:20px 24px;">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal-dim);margin-bottom:10px;">Education</div>
+          <div style="font-size:13px;color:var(--text-dark);font-weight:600;margin-bottom:4px;">Madras Institute of Technology</div>
+          <div style="font-size:12px;color:#8b93a8;margin-bottom:12px;">Undergraduate</div>
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal-dim);margin-bottom:8px;">Certifications</div>
+          <div style="font-size:12px;color:var(--text-body);line-height:1.6;">Full-Funnel ABM by Andrei Zinkevich<br>Clay University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT (dark) ═══ -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-inner">
+      <div class="reveal" style="margin-bottom:0;">
+        <span class="section-label-light">Get in touch</span>
+        <h2 class="contact-h2">Open to the<br><span>right opportunity.</span></h2>
+        <p class="contact-desc">Whether you're building an enterprise GTM team, scoping a cybersecurity marketing engagement, or looking for a strategic partner who moves from vision to execution — reach out. Response within 24 hours.</p>
+      </div>
+      <div class="contact-cards reveal">
+        <a href="mailto:joyalbennison.j@gmail.com" class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="contact-card-text">joyalbennison.j@gmail.com<small>Email</small></div>
+        </a>
+        <a href="https://linkedin.com/in/joyal-bennison-227706157" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" opacity="0.6"/><rect x="2" y="9" width="4" height="12" opacity="0.6"/><circle cx="4" cy="4" r="2" opacity="0.6"/></svg>
+          </div>
+          <div class="contact-card-text">LinkedIn profile<small>linkedin.com/in/joyal-bennison</small></div>
+        </a>
+        <a href="#portfolio" class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <div class="contact-card-text">View all work samples<small>Full playbooks on request</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Joyal <span>Bennison</span></div>
+  <div class="footer-meta">Senior Product Marketing Manager &middot; ManageEngine (Zoho) &middot; Chennai, India</div>
+</footer>
+
+<script>
+// ─── MESH CANVAS ───
+const canvas = document.getElementById('mesh-canvas');
+const ctx = canvas.getContext('2d');
+let nodes = [], animFrame;
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  const count = Math.floor((canvas.width * canvas.height) / 18000);
+  nodes = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.32,
+    vy: (Math.random() - 0.5) * 0.32,
+    r:  Math.random() * 1.4 + 0.7
+  }));
+}
+
+function drawMesh() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const maxDist = 130;
+  nodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > canvas.width)  n.vx *= -1;
+    if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+  });
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < maxDist) {
+        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = `rgba(0,194,168,${(1 - dist/maxDist) * 0.3})`; ctx.lineWidth = 0.6; ctx.stroke();
+      }
+    }
+  }
+  nodes.forEach(n => {
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,194,168,0.6)'; ctx.fill();
+  });
+  animFrame = requestAnimationFrame(drawMesh);
+}
+resizeCanvas(); drawMesh();
+window.addEventListener('resize', () => { cancelAnimationFrame(animFrame); resizeCanvas(); drawMesh(); });
+
+// ─── SCROLL REVEAL ───
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal, .stagger').forEach(el => ro.observe(el));
+
+// ─── FILTER ───
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.p-card[data-cat]');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+  });
+});
+
+// ─── HAMBURGER ───
+const hamBtn = document.getElementById('ham-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+hamBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+// ─── NAV SCROLL ───
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  navEl.style.borderBottomColor = window.scrollY > 60 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.06)';
+});
+</script>
+</body>
+</html>
